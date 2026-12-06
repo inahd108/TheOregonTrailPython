@@ -1,0 +1,124 @@
+[
+  {"id": "ox_died", "kind": "bad", "chance": 0.003, "moving_only": true,
+   "text": "One of your oxen collapsed in the traces and died.",
+   "requires": {"min_oxen": 1},
+   "modifiers": {"pace": {"strenuous": 1.4, "grueling": 2.2}, "terrain": {"mountains": 1.4}, "flags": {"dry": 3.0}},
+   "effects": [{"type": "ox_death"}]},
+
+  {"id": "ox_lame", "kind": "bad", "chance": 0.005, "moving_only": true,
+   "text": "An ox has gone lame. It will be useless for a few days.",
+   "requires": {"min_oxen": 1},
+   "modifiers": {"pace": {"strenuous": 1.4, "grueling": 2.2}, "terrain": {"hills": 1.3, "mountains": 1.6}, "flags": {"rough": 2.0}},
+   "effects": [{"type": "ox_lame", "days": [4, 9]}]},
+
+  {"id": "breakdown", "kind": "bad", "chance": 0.007, "moving_only": true,
+   "text": "Disaster: a broken wagon {part}.",
+   "modifiers": {"pace": {"strenuous": 1.2, "grueling": 1.7}, "terrain": {"hills": 1.3, "mountains": 1.8}, "flags": {"rough": 2.5}},
+   "effects": [{"type": "breakdown"}]},
+
+  {"id": "wagon_fall", "kind": "bad", "chance": 0.0015, "moving_only": true,
+   "text": "{name} fell from the moving wagon and has {illness}.",
+   "modifiers": {"terrain": {"mountains": 1.5}, "flags": {"rough": 2.0}},
+   "effects": [{"type": "injury", "options": ["broken_arm", "broken_leg"]}]},
+
+  {"id": "snakebite", "kind": "bad", "chance": 0.0015,
+   "text": "{name} was bitten by a rattlesnake.",
+   "requires": {"regions": ["plains", "high_desert"], "min_temp": 60},
+   "effects": [{"type": "injury", "options": ["snakebite"]}]},
+
+  {"id": "burns", "kind": "bad", "chance": 0.0007,
+   "text": "{name} was badly burned at the cookfire.",
+   "effects": [{"type": "injury", "options": ["burns"]}]},
+
+  {"id": "thunderstorm", "kind": "bad", "chance": 0.005,
+   "text": "A violent thunderstorm tore through camp. Some food was soaked and ruined.",
+   "requires": {"regions": ["plains"], "months": [4, 5, 6, 7, 8]},
+   "effects": [{"type": "delay", "days": [1, 1], "reason": "drying out after the storm"},
+               {"type": "lose_supplies", "items": ["food"], "fraction": [0.03, 0.08]}]},
+
+  {"id": "hail", "kind": "bad", "chance": 0.0015,
+   "text": "Hailstones as big as hen's eggs battered the wagon and the oxen.",
+   "requires": {"regions": ["plains", "high_desert"], "months": [5, 6, 7]},
+   "effects": [{"type": "delay", "days": [1, 1], "reason": "waiting out the hail"},
+               {"type": "party_health", "amount": -4}]},
+
+  {"id": "lost_trail", "kind": "bad", "chance": 0.003, "moving_only": true,
+   "text": "You lost the trail in a maze of gullies and side tracks.",
+   "modifiers": {"terrain": {"mountains": 1.5}, "weather": {"Heavy storm": 2.0, "Snow": 2.0, "Blizzard": 3.0}},
+   "effects": [{"type": "delay", "days": [1, 3], "reason": "finding the trail again"}]},
+
+  {"id": "bad_water", "kind": "bad", "chance": 0.003,
+   "text": "The only water for miles is muddy and foul. Everyone drinks it anyway.",
+   "requires": {"regions": ["plains", "high_desert"]},
+   "effects": [{"type": "sicken", "chance": 0.6}]},
+
+  {"id": "no_water", "kind": "bad", "chance": 0.0015, "moving_only": true,
+   "text": "There is no water anywhere. People and oxen suffer badly from thirst.",
+   "modifiers": {"region": {"high_desert": 2.5}, "flags": {"dry": 15.0}, "weather": {"Hot": 1.5, "Very hot": 2.5}},
+   "effects": [{"type": "party_health", "amount": -8}]},
+
+  {"id": "wagon_fire", "kind": "bad", "chance": 0.0012,
+   "text": "A spark from the cookfire set the wagon cover alight. Some supplies burned.",
+   "effects": [{"type": "lose_supplies", "items": ["food", "clothing", "ammo", "medicine"], "fraction": [0.1, 0.3]}]},
+
+  {"id": "thief", "kind": "bad", "chance": 0.0015,
+   "text": "A thief crept into camp during the night.",
+   "effects": [{"type": "lose_supplies", "items": ["food", "clothing", "ammo"], "fraction": [0.1, 0.25], "pick": 1}]},
+
+  {"id": "oxen_strayed", "kind": "bad", "chance": 0.003,
+   "text": "The oxen strayed from camp during the night.",
+   "requires": {"min_oxen": 1},
+   "effects": [{"type": "delay", "days": [1, 2], "reason": "rounding up the oxen"},
+               {"type": "ox_death", "chance": 0.3, "text": "One ox was never found."}]},
+
+  {"id": "lost_person", "kind": "bad", "chance": 0.0012,
+   "text": "{name} wandered away from camp and got lost.",
+   "effects": [{"type": "delay", "days": [1, 3], "reason": "searching for {name}"}]},
+
+  {"id": "fog", "kind": "bad", "chance": 0.002, "moving_only": true,
+   "text": "Thick fog. You can barely see the oxen in front of you.",
+   "requires": {"regions": ["mountains", "northwest"]},
+   "effects": [{"type": "delay", "days": [1, 1], "reason": "waiting for the fog to lift"}]},
+
+  {"id": "dust_storm", "kind": "bad", "chance": 0.003, "moving_only": true,
+   "text": "A dust storm rolls across the sagebrush plain.",
+   "requires": {"regions": ["high_desert"]},
+   "effects": [{"type": "delay", "days": [1, 2], "reason": "sheltering from the dust"}]},
+
+  {"id": "mired", "kind": "bad", "chance": 0.001, "moving_only": true,
+   "text": "The wagon sank to its axles in mud.",
+   "modifiers": {"weather": {"Rain": 20.0, "Heavy storm": 30.0}},
+   "effects": [{"type": "delay", "days": [1, 1], "reason": "digging the wagon out"}]},
+
+  {"id": "berries", "kind": "good", "chance": 0.004,
+   "text": "You found bushes heavy with wild berries and currants.",
+   "requires": {"months": [6, 7, 8, 9]},
+   "effects": [{"type": "gain_supplies", "items": {"food": [10, 40]}}]},
+
+  {"id": "fishing", "kind": "good", "chance": 0.003,
+   "text": "The stream here is full of trout. You catch a good mess of fish.",
+   "requires": {"regions": ["mountains", "high_desert", "northwest"]},
+   "effects": [{"type": "gain_supplies", "items": {"food": [10, 30]}}]},
+
+  {"id": "abandoned_wagon", "kind": "good", "chance": 0.002, "moving_only": true,
+   "text": "You found an abandoned wagon beside the trail and salvaged what you could.",
+   "effects": [{"type": "gain_supplies", "pick": 2,
+                "items": {"food": [20, 80], "clothing": [1, 2], "ammo": [10, 40], "wheel": [1, 1], "axle": [1, 1], "tongue": [1, 1], "medicine": [1, 1]}}]},
+
+  {"id": "good_grass", "kind": "good", "chance": 0.003,
+   "text": "You camp in a meadow with rich grass and sweet water. Everyone feels better.",
+   "effects": [{"type": "party_health", "amount": 6}, {"type": "cure_lame"}]},
+
+  {"id": "shared_meal", "kind": "good", "chance": 0.002,
+   "text": "A family camped nearby invites you to share their supper and gives you some flour.",
+   "effects": [{"type": "gain_supplies", "items": {"food": [15, 30]}}]},
+
+  {"id": "shoshone_guide", "kind": "good", "chance": 0.002, "moving_only": true,
+   "text": "A Shoshone man shows you a shorter path to good water and grass.",
+   "requires": {"regions": ["mountains", "high_desert"]},
+   "effects": [{"type": "advance", "miles": [8, 20]}, {"type": "cure_lame"}]},
+
+  {"id": "traveler_trade", "kind": "neutral", "chance": 0.005,
+   "text": "You meet another wagon party. They want to trade.",
+   "effects": [{"type": "trade_offer"}]}
+]

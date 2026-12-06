@@ -1,0 +1,18 @@
+[
+  {"id": "oxen", "name": "Oxen", "unit": "yoke (2 oxen)", "per_unit": 2, "price": 5000, "weight": 0,
+   "advice": "Oxen pull the wagon. Three or four yoke is a good team."},
+  {"id": "food", "name": "Food", "unit": "10 lb", "per_unit": 10, "price": 300, "weight": 10,
+   "advice": "Flour, bacon, beans, coffee and dried fruit. Plan on 200 lb a person."},
+  {"id": "clothing", "name": "Clothing", "unit": "set", "per_unit": 1, "price": 1200, "weight": 4,
+   "advice": "Wool and boots for the cold. Two sets a person for the mountains."},
+  {"id": "ammo", "name": "Ammunition", "unit": "box of 20", "per_unit": 20, "price": 300, "weight": 2,
+   "advice": "Powder and shot for hunting."},
+  {"id": "medicine", "name": "Medicine kit", "unit": "kit", "per_unit": 1, "price": 2000, "weight": 5,
+   "advice": "Laudanum, quinine and bandages. Helps the sick recover."},
+  {"id": "wheel", "name": "Spare wheel", "unit": "wheel", "per_unit": 1, "price": 1200, "weight": 30,
+   "advice": "Wheels crack on rocky ground."},
+  {"id": "axle", "name": "Spare axle", "unit": "axle", "per_unit": 1, "price": 1200, "weight": 35,
+   "advice": "A broken axle can stop a wagon for days."},
+  {"id": "tongue", "name": "Spare tongue", "unit": "tongue", "per_unit": 1, "price": 1200, "weight": 30,
+   "advice": "The pole the oxen are hitched to."}
+]

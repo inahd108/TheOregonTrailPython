@@ -1,0 +1,11 @@
+[
+  {"id": "bison", "name": "bison", "meat": 450, "skill": 0.75, "regions": ["plains"], "weight": 3},
+  {"id": "pronghorn", "name": "pronghorn", "meat": 50, "skill": 0.6, "regions": ["plains", "high_desert"], "weight": 3},
+  {"id": "deer", "name": "mule deer", "meat": 90, "skill": 0.85, "regions": ["plains", "mountains", "northwest"], "weight": 3},
+  {"id": "elk", "name": "elk", "meat": 250, "skill": 0.8, "regions": ["mountains", "northwest"], "weight": 2},
+  {"id": "bear", "name": "black bear", "meat": 180, "skill": 0.8, "regions": ["mountains", "northwest"], "weight": 1, "dangerous": true},
+  {"id": "sage_grouse", "name": "sage grouse", "meat": 3, "skill": 0.9, "regions": ["high_desert", "mountains"], "weight": 2},
+  {"id": "jackrabbit", "name": "jackrabbit", "meat": 4, "skill": 0.8, "regions": ["plains", "high_desert"], "weight": 3},
+  {"id": "duck", "name": "duck", "meat": 2, "skill": 0.85, "regions": ["plains", "northwest"], "weight": 2},
+  {"id": "bighorn", "name": "bighorn sheep", "meat": 100, "skill": 0.65, "regions": ["mountains"], "weight": 1}
+]

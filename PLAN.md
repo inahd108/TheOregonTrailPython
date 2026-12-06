@@ -217,7 +217,7 @@ in playtesting and check them against the NPS trail map.
 | 15 | Three Island Crossing       | River     | 1,480                           |
 | 16 | Fort Boise                  | Fort      | 1,590                           |
 | 17 | Blue Mountains              | Landmark  | 1,720                           |
-| 18 | Whitman Mission             | Mission   | 1,790                           |
+| 18 | Umatilla River              | River     | 1,790                           |
 | 19 | The Dalles                  | Town      | 1,900                           |
 | 20 | Oregon City (Willamette Valley) | Goal  | ~2,000                          |
 
@@ -376,7 +376,13 @@ Each milestone ends with something playable and tested.
 - **Original name and content.** "Prairie Schooner" is a placeholder; any original name works.
 - **One day per tick** (not two-week turns like the 1971 game). It gives finer control and
   more tension.
-- **Historical setting, 1846 default year.** The departure month is the player's choice.
+- **Historical setting, 1849.** Changed from 1846 during the build: Fort Kearny opened in 1848
+  and the army bought Fort Laramie in 1849, so both belong in the game. The Whitman Mission
+  closed in 1847, so the Umatilla River replaces it as the stop before The Dalles. The
+  departure month is the player's choice.
+- **Layout as built:** landmark text lives in `data/route.json` (not a separate
+  `landmarks.json`), the JSON loader is `content.py`, and the terminal screens are in
+  `game.py`. Rafting rules are in `rules/rafting.py`.
 
 ---
 

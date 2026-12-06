@@ -1,0 +1,208 @@
+{
+  "start": "independence",
+  "goal": "oregon_city",
+  "landmarks": [
+    {"id": "independence", "name": "Independence, Missouri", "kind": "town",
+     "description": "Independence is crowded with families getting ready to head west. Outfitters, blacksmiths and wagon makers are doing a roaring trade. Ahead lie about 2,000 miles of prairie, mountains and desert.",
+     "store": {"price_level": 1.0},
+     "quotes": [
+       ["Ada Pruett, outfitter's clerk", "Buy more food than you think you need. Then buy a little more."],
+       ["Silas Coombe, wagon master", "Mules are quick but oxen are steady, and an ox won't run off in the night. Mostly."]
+     ],
+     "next": [{"to": "kansas_river", "miles": 100, "terrain": "plains", "region": "plains"}]},
+
+    {"id": "kansas_river", "name": "Kansas River crossing", "kind": "river",
+     "description": "The Kansas River is the first big river on the trail. Ferrymen run flatboats across for a fee, and the line of waiting wagons stretches back along the bank.",
+     "river": {"width": 620, "base_depth": 3.0, "current": "moderate", "ferry_cost": 500},
+     "quotes": [
+       ["Thomas Avery, from Ohio", "A dollar here, five dollars there. This trip will be the ruin of me before the river ever is."],
+       ["Lucy Fenn, traveling with her sister", "Watch the depth. Anything over three feet and I would sooner pay the ferry."]
+     ],
+     "next": [{"to": "big_blue", "miles": 80, "terrain": "plains", "region": "plains"}]},
+
+    {"id": "big_blue", "name": "Big Blue River crossing", "kind": "river",
+     "description": "The Big Blue River runs fast and clear through rolling prairie. There is no ferry. Some parties camp at nearby Alcove Spring and wait for the water to drop.",
+     "river": {"width": 260, "base_depth": 2.7, "current": "swift", "ferry_cost": null},
+     "quotes": [
+       ["Matthias Kroll, cabinetmaker", "We waited two days and the river fell a foot. Patience is cheaper than a drowned ox."],
+       ["Nell Harrow, age 11", "Pa says the spring here is the sweetest water between Missouri and the moon."]
+     ],
+     "next": [{"to": "fort_kearny", "miles": 130, "terrain": "plains", "region": "plains"}]},
+
+    {"id": "fort_kearny", "name": "Fort Kearny", "kind": "fort",
+     "description": "Fort Kearny is a new army post of sod and adobe buildings on the Platte River. It is the first place to buy supplies since leaving Missouri.",
+     "store": {"price_level": 1.25},
+     "quotes": [
+       ["Sgt. Owen Briggs, U.S. Army", "Cholera is bad along the Platte this year. Boil your water if you can find the wood."],
+       ["Hester Lowe, from Illinois", "Half the wagons here are lighter than when they left. People are dumping stoves and dressers beside the trail."]
+     ],
+     "next": [{"to": "south_platte", "miles": 130, "terrain": "plains", "region": "plains"}]},
+
+    {"id": "south_platte", "name": "South Platte River crossing", "kind": "river",
+     "description": "The South Platte is wide and shallow, with a sandy bottom that can swallow a wagon wheel. People say the Platte is a mile wide and an inch deep.",
+     "river": {"width": 1500, "base_depth": 2.0, "current": "slow", "ferry_cost": 600},
+     "quotes": [
+       ["Jonah Pike, freighter", "Keep the oxen moving. Stop in that sand and you'll be there till Christmas."],
+       ["Martha Cole, from Kentucky", "No trees at all out here. We cook over dried buffalo dung, and the children gather it in sacks."]
+     ],
+     "next": [{"to": "ash_hollow", "miles": 50, "terrain": "hills", "region": "plains"}]},
+
+    {"id": "ash_hollow", "name": "Ash Hollow", "kind": "landmark",
+     "description": "To reach Ash Hollow, wagons are let down steep Windlass Hill with ropes. At the bottom there is shade, firewood and a clear spring: the best campsite in weeks.",
+     "quotes": [
+       ["Eli Burnside, wheelwright", "Lock the wheels, tie on a drag rope and pray. Two wagons went over the side this morning."],
+       ["Rebecca Strand, from Iowa", "Wild roses and real trees! I nearly wept."]
+     ],
+     "next": [{"to": "chimney_rock", "miles": 80, "terrain": "plains", "region": "plains"}]},
+
+    {"id": "chimney_rock", "name": "Chimney Rock", "kind": "landmark",
+     "description": "Chimney Rock is a tall spire of clay and sandstone. You could see it for days before you reached it. Many travelers carve their names at its base.",
+     "quotes": [
+       ["Charles Dunmore, schoolboy", "I climbed as high as I dared and cut my name into the rock. It will be there forever."],
+       ["Abigail Ross, from Pennsylvania", "It looked half a day away for three whole days."]
+     ],
+     "next": [{"to": "scotts_bluff", "miles": 30, "terrain": "plains", "region": "plains"}]},
+
+    {"id": "scotts_bluff", "name": "Scotts Bluff", "kind": "landmark",
+     "description": "Scotts Bluff rises like a great castle above the North Platte River. The trail swings south of the bluffs through Robidoux Pass, where a trader keeps a blacksmith shop.",
+     "quotes": [
+       ["Joseph Robidoux's blacksmith", "Shoeing oxen, mending tires, setting axles. Busy season, so mind the price."],
+       ["Clara Benning, from Michigan", "From up on the pass you can see Laramie Peak far to the west. The mountains are real after all."]
+     ],
+     "next": [{"to": "fort_laramie", "miles": 50, "terrain": "plains", "region": "plains"}]},
+
+    {"id": "fort_laramie", "name": "Fort Laramie", "kind": "fort",
+     "description": "Fort Laramie began as a fur-trading post. The army bought it this summer. It is a welcome place to rest, repair wagons and buy supplies, at a price.",
+     "store": {"price_level": 1.5},
+     "quotes": [
+       ["Lt. Daniel Shaw, U.S. Army", "From here the trail climbs. The grass gets thin and the nights get cold. Keep your oxen fed."],
+       ["Lakota trader", "Good horses, buffalo robes, moccasins. Trade with me, then rest your animals by the river."]
+     ],
+     "next": [{"to": "independence_rock", "miles": 180, "terrain": "hills", "region": "mountains"}]},
+
+    {"id": "independence_rock", "name": "Independence Rock", "kind": "landmark",
+     "description": "Independence Rock is a huge granite dome beside the Sweetwater River. Travelers hope to reach it by the Fourth of July to be sure of crossing the mountains before snow. Thousands of names are painted on it.",
+     "quotes": [
+       ["Samuel Greer, from Missouri", "If you are here after July, push on. Snow in the Blue Mountains has killed more than one late party."],
+       ["Eliza Moffat, age 14", "We painted our names in axle grease. Mine is right beside a man named Hezekiah."]
+     ],
+     "next": [{"to": "south_pass", "miles": 100, "terrain": "mountains", "region": "mountains"}]},
+
+    {"id": "south_pass", "name": "South Pass", "kind": "landmark",
+     "description": "South Pass is a wide, gentle saddle over the Continental Divide. It hardly looks like a mountain pass at all. From here, the rivers run to the Pacific. You are about halfway to Oregon.",
+     "quotes": [
+       ["Caleb Ward, mountain guide", "The Sublette Cutoff saves you near a week. It also has forty-odd miles with not one drop of water. Fill every keg you own."],
+       ["Prudence Ainsley, from New York", "Halfway. I have stopped counting the graves beside the trail."]
+     ],
+     "next": [
+       {"to": "green_river", "miles": 70, "terrain": "mountains", "region": "mountains",
+        "label": "Head southwest toward Fort Bridger (the main trail)"},
+       {"to": "green_river_upper", "miles": 85, "terrain": "plains", "region": "high_desert", "flags": ["dry"],
+        "label": "Take the Sublette-Greenwood Cutoff (about 70 miles shorter, but a long dry stretch with no water and no fort)"}
+     ]},
+
+    {"id": "green_river", "name": "Green River crossing", "kind": "river",
+     "description": "The Green River is deep, cold and fast. Ferrymen charge high prices in the busy season, and drownings here are common.",
+     "river": {"width": 400, "base_depth": 4.0, "current": "swift", "ferry_cost": 1000},
+     "quotes": [
+       ["Ferryman's boy", "Ten dollars a wagon, and you'll wait your turn. Or swim it, mister. Plenty have tried."],
+       ["William Tate, from Indiana", "Lost our best ox here last night. The current took him like he was a leaf."]
+     ],
+     "next": [{"to": "fort_bridger", "miles": 70, "terrain": "mountains", "region": "mountains"}]},
+
+    {"id": "green_river_upper", "name": "Green River (cutoff crossing)", "kind": "river",
+     "description": "The cutoff reaches the Green River at a lonely crossing. You made it through the dry stretch, but the river is just as dangerous here.",
+     "river": {"width": 350, "base_depth": 3.8, "current": "swift", "ferry_cost": 900},
+     "quotes": [
+       ["Isaac Hale, from Tennessee", "The oxen smelled the water from three miles out and nearly ran the wagon into the river."],
+       ["Delia Marsh, from Vermont", "Dead cattle all along the dry stretch. I will not soon forget the smell."]
+     ],
+     "next": [{"to": "soda_springs", "miles": 135, "terrain": "mountains", "region": "mountains"}]},
+
+    {"id": "fort_bridger", "name": "Fort Bridger", "kind": "fort",
+     "description": "Fort Bridger is a small trading post run by the mountain man Jim Bridger and his partner Louis Vasquez. It is a good place to rest and mend wagons.",
+     "store": {"price_level": 1.75},
+     "quotes": [
+       ["Post clerk", "Mormon wagons turn south here for the Salt Lake valley. Oregon folks keep on north and west."],
+       ["Benjamin Ott, from Ohio", "Bought a new axle. Cost me more than the whole wagon did in Missouri."]
+     ],
+     "next": [{"to": "soda_springs", "miles": 150, "terrain": "mountains", "region": "mountains", "flags": ["rough"]}]},
+
+    {"id": "soda_springs", "name": "Soda Springs", "kind": "landmark",
+     "description": "At Soda Springs the water bubbles up from the ground fizzing like soda water. Travelers mix it with sugar and drink it. One spring, called Steamboat Spring, hisses and puffs.",
+     "quotes": [
+       ["Harriet Vance, from Missouri", "Add a spoon of sugar and it's as good as any lemonade back home. Better, after this trip."],
+       ["Josiah Crane, from Illinois", "Don't let the oxen drink too much of it. Ours bloated something terrible."]
+     ],
+     "next": [{"to": "fort_hall", "miles": 60, "terrain": "plains", "region": "high_desert"}]},
+
+    {"id": "fort_hall", "name": "Fort Hall", "kind": "fort",
+     "description": "Fort Hall is a Hudson's Bay Company trading post on the Snake River. Near here the California Trail splits off to the south. The Oregon Trail follows the Snake River west across a dry, rocky plain.",
+     "store": {"price_level": 2.0},
+     "quotes": [
+       ["Company trader", "Half the wagons through here this year are bound for the California gold fields. More fools them."],
+       ["Ruth Calloway, from Iowa", "The Snake River is right there, down in its canyon, and you still can't get a drink of it."]
+     ],
+     "next": [{"to": "three_island", "miles": 200, "terrain": "plains", "region": "high_desert"}]},
+
+    {"id": "three_island", "name": "Three Island Crossing", "kind": "river",
+     "description": "At Three Island Crossing, gravel islands split the Snake River into channels. Cross here and you reach a shorter, greener road on the north side. Stay on the south side and face a drier, rockier trail.",
+     "river": {"width": 1000, "base_depth": 4.6, "current": "swift", "ferry_cost": null},
+     "quotes": [
+       ["Peter Lund, from Wisconsin", "We chained six wagons together and drove them across in a line. Lost a barrel of flour and nothing worse."],
+       ["Shoshone fisherman", "Water is high today. Wait, or go the long way. The river is hungry this time of year."]
+     ],
+     "next": [
+       {"to": "fort_boise", "miles": 110, "terrain": "plains", "region": "high_desert", "cross": true,
+        "label": "Cross the Snake River here (dangerous, but a shorter, greener road)"},
+       {"to": "fort_boise", "miles": 130, "terrain": "hills", "region": "high_desert", "cross": false, "flags": ["dry", "rough"],
+        "label": "Stay on the south side (no crossing, but drier, rougher and longer)"}
+     ]},
+
+    {"id": "fort_boise", "name": "Fort Boise", "kind": "fort",
+     "description": "Fort Boise is a small Hudson's Bay Company post where the Boise River meets the Snake. Supplies are scarce and expensive this far west.",
+     "store": {"price_level": 2.25},
+     "quotes": [
+       ["Post factor", "The Blue Mountains are next. Lighten your wagon. You will thank me on the first hill."],
+       ["Anna Whitley, from Missouri", "We traded a pair of boots for forty pounds of salmon. Best bargain of the journey."]
+     ],
+     "next": [{"to": "blue_mountains", "miles": 130, "terrain": "hills", "region": "northwest"}]},
+
+    {"id": "blue_mountains", "name": "Blue Mountains", "kind": "landmark",
+     "description": "The Blue Mountains are steep and thick with pine forest. Wagons are dragged up the slopes and let down the other side. Snow can come early here.",
+     "quotes": [
+       ["George Whitcomb, from Indiana", "First real timber since Ash Hollow. First real hills too. My legs feel every one."],
+       ["Mary Ellen Price, from Kentucky", "Woke to frost on the blankets. It is barely September."]
+     ],
+     "next": [{"to": "umatilla_river", "miles": 70, "terrain": "mountains", "region": "northwest", "flags": ["rough"]}]},
+
+    {"id": "umatilla_river", "name": "Umatilla River", "kind": "river",
+     "description": "The Umatilla River runs down from the Blue Mountains through open grassland. Cayuse and Umatilla horse herds graze the valley.",
+     "river": {"width": 120, "base_depth": 1.8, "current": "slow", "ferry_cost": null},
+     "quotes": [
+       ["Cayuse horse trader", "Fine horses. Strong. I trade for blankets, shirts, cooking pots."],
+       ["Thomas Avery, from Ohio", "Still not ruined. Not quite."]
+     ],
+     "next": [{"to": "the_dalles", "miles": 110, "terrain": "plains", "region": "northwest"}]},
+
+    {"id": "the_dalles", "name": "The Dalles", "kind": "town",
+     "description": "At The Dalles the Columbia River squeezes through rocky narrows. The wagon road ends here. Float down the Columbia, or take the Barlow Road over the shoulder of Mount Hood.",
+     "store": {"price_level": 2.5},
+     "quotes": [
+       ["Raft builder", "I'll float you to the Cascades for a fair price. The river does the rest, if you mind the rocks."],
+       ["Sarah Kimball, from Illinois", "We took the Barlow Road. Laurel Hill nearly finished us, but we all arrived alive."]
+     ],
+     "next": [
+       {"to": "oregon_city", "miles": 100, "terrain": "plains", "region": "northwest", "special": "raft",
+        "label": "Float down the Columbia River on a raft (quick, but dangerous)"},
+       {"to": "oregon_city", "miles": 100, "terrain": "mountains", "region": "northwest", "flags": ["rough"],
+        "toll": {"wagon": 500, "per_ox": 10},
+        "label": "Take the Barlow Road around Mount Hood (toll: $5.00 a wagon and 10 cents an ox)"}
+     ]},
+
+    {"id": "oregon_city", "name": "Oregon City", "kind": "goal",
+     "description": "Oregon City, at the falls of the Willamette River. The Willamette Valley stretches south: green, wide and waiting for you.",
+     "quotes": [],
+     "next": []}
+  ]
+}

@@ -1,0 +1,15 @@
+[
+  {"id": "cholera", "name": "cholera", "damage": 12, "recovery": 0.3, "min_days": 2, "weights": {"plains": 4, "mountains": 0.5, "high_desert": 0.5, "northwest": 0.5}},
+  {"id": "dysentery", "name": "dysentery", "damage": 6, "recovery": 0.18, "min_days": 3, "weights": {"plains": 2, "mountains": 1, "high_desert": 1.5, "northwest": 1}},
+  {"id": "typhoid", "name": "typhoid fever", "damage": 7, "recovery": 0.12, "min_days": 5, "weights": {"plains": 1, "mountains": 1, "high_desert": 1, "northwest": 1}},
+  {"id": "measles", "name": "measles", "damage": 5, "recovery": 0.2, "min_days": 4, "weights": {"plains": 1, "mountains": 0.5, "high_desert": 0.5, "northwest": 0.5}},
+  {"id": "mountain_fever", "name": "mountain fever", "damage": 6, "recovery": 0.2, "min_days": 3, "weights": {"plains": 0, "mountains": 3, "high_desert": 1, "northwest": 1}},
+  {"id": "scurvy", "name": "scurvy", "damage": 3, "recovery": 0.1, "min_days": 6, "weights": {"plains": 0.2, "mountains": 0.6, "high_desert": 1, "northwest": 1}},
+  {"id": "exhaustion", "name": "exhaustion", "damage": 3, "recovery": 0.35, "min_days": 1, "weights": {"plains": 1, "mountains": 1.5, "high_desert": 1.5, "northwest": 1}},
+  {"id": "broken_arm", "name": "a broken arm", "damage": 2, "recovery": 0.1, "min_days": 7, "injury": true, "weights": {}},
+  {"id": "broken_leg", "name": "a broken leg", "damage": 4, "recovery": 0.08, "min_days": 10, "injury": true, "weights": {}},
+  {"id": "snakebite", "name": "a snakebite", "damage": 10, "recovery": 0.4, "min_days": 1, "injury": true, "weights": {}},
+  {"id": "burns", "name": "bad burns", "damage": 4, "recovery": 0.15, "min_days": 3, "injury": true, "weights": {}},
+  {"id": "mauled", "name": "wounds from a bear", "damage": 8, "recovery": 0.2, "min_days": 3, "injury": true, "weights": {}},
+  {"id": "frostbite", "name": "frostbite", "damage": 4, "recovery": 0.15, "min_days": 3, "injury": true, "weights": {}}
+]
