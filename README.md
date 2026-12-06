@@ -8,7 +8,15 @@ and keep your people alive through disease, accidents and the coming winter.
 
 ## Play
 
-You need Python 3.11 or newer.
+**Quickest way:** download [`dist/prairie_schooner_game.py`](dist/prairie_schooner_game.py), the
+whole game in one file, and run it:
+
+```bash
+pip install rich
+python prairie_schooner_game.py
+```
+
+**From a clone of this repository** (Python 3.11 or newer):
 
 ```bash
 pip install -e .          # installs the one dependency, rich
@@ -64,6 +72,12 @@ The rules never print or read input. They take the game state and a random numbe
 generator, which keeps them testable and would let a graphical front end reuse them.
 
 ## Development
+
+After changing the game, rebuild the single-file edition (a test checks it is up to date):
+
+```bash
+python tools/build_single_file.py
+```
 
 ```bash
 pip install -e ".[dev]"
