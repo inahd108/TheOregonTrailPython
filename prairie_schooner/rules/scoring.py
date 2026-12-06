@@ -21,7 +21,7 @@ def score(state: GameState, background: Background) -> tuple[int, list[tuple[str
     lines.append(("Wagon", 50))
     lines.append((f"{inv.oxen} oxen", inv.oxen * 4))
     spares = inv.wheel + inv.axle + inv.tongue
-    lines.append((f"{spares} spare parts", spares * 2))
+    lines.append((f"{spares} spare part{'' if spares == 1 else 's'}", spares * 2))
     lines.append((f"{inv.clothing} sets of clothing", inv.clothing * 2))
     lines.append((f"{inv.medicine} medicine kits", inv.medicine * 2))
     lines.append((f"{inv.ammo} cartridges", inv.ammo // 50))

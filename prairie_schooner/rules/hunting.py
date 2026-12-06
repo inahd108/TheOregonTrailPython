@@ -71,6 +71,27 @@ def shoot(state: GameState, session: HuntSession, animal: Animal, reaction: floa
     return ShotResult(False, False, msg)
 
 
+def shoot_aimed(state: GameState, session: HuntSession, animal: Animal | None, on_target: bool,
+                rng: random.Random) -> ShotResult:
+    """A shot in the graphical version, where the player aims by tapping an animal."""
+    state.inventory.ammo -= 1
+    session.shots += 1
+    if animal is None:
+        return ShotResult(False, False, "Nothing there.")
+    if on_target and rng.random() < 0.55 + 0.45 * animal.skill:
+        session.meat += animal.meat
+        session.kills.append(animal.name)
+        return ShotResult(True, False, f"You shot a {animal.name}: {animal.meat} lb of meat.")
+    msg = f"You missed the {animal.name}."
+    if animal.dangerous and on_target and rng.random() < 0.3 and state.alive:
+        hunter = state.leader if state.leader.alive else state.alive[0]
+        msg += f" It charged! {hunter.name} was mauled."
+        extra = make_ill(hunter, "mauled", state)
+        if extra:
+            msg += " " + " ".join(extra)
+    return ShotResult(False, False, msg)
+
+
 def carry_limit(state: GameState) -> int:
     able = [p for p in state.alive if p.health >= 25]
     return max(MEAT_PER_HUNTER // 2, MEAT_PER_HUNTER * len(able))

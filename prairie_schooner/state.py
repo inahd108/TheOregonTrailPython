@@ -80,6 +80,7 @@ class GameState:
 
     at_landmark: bool = True      # stopped at `location`, not yet departed
     path: list[str] = field(default_factory=list)  # landmarks reached, in order
+    roads: list[int] = field(default_factory=list)  # which road was taken from each landmark in path
 
     wetness: float = 0.0          # recent rain, raises rivers
     lame_oxen: list[int] = field(default_factory=list)  # days left for each lame ox

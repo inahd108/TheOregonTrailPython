@@ -337,6 +337,7 @@ class Engine:
             s.inventory.cash -= cost
             msgs.append(f"You pay the toll of {store.money(cost)}.")
         s.edge_index = edge_index
+        s.roads.append(edge_index)
         s.next_stop = edge.to
         s.edge_progress = 0.0
         s.at_landmark = False
@@ -412,6 +413,13 @@ class Engine:
         if self.state.inventory.ammo <= 0:
             return hunting.ShotResult(False, False, "You're out of ammunition.")
         return hunting.shoot(self.state, session, animal, reaction, self.rng)
+
+    def hunt_shoot_aimed(self, session: hunting.HuntSession, animal: content.Animal | None,
+                         on_target: bool) -> hunting.ShotResult:
+        """A shot in the graphical version: did the player's tap land on the animal?"""
+        if self.state.inventory.ammo <= 0:
+            return hunting.ShotResult(False, False, "You're out of ammunition.")
+        return hunting.shoot_aimed(self.state, session, animal, on_target, self.rng)
 
     def hunt_end(self, session: hunting.HuntSession) -> tuple[int, int, DayReport]:
         carried, left = hunting.finish(self.state, session, self.hunt_key)

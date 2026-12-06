@@ -188,7 +188,8 @@ a person drowned. The odds come from depth, current, wagon weight and the option
 - **Version 1 (terminal):** a reaction shot. The game shows the animal, waits a random moment,
   then prints "FIRE!". The faster you press Enter, the better the chance to hit. Pressing too
   early spooks the animal. Each shot uses a cartridge.
-- **Version 2 (graphical, stretch):** a top-down field where you aim and fire at moving animals.
+- **Version 2 (graphical, built):** animals run across the screen and you tap them to shoot.
+  A tap that lands on the animal has a good chance to hit; dangerous animals may charge.
 - You can only carry back **50 lb per healthy adult** in the party. The rest is left behind.
   That makes losing people hurt in a second way.
 
@@ -277,16 +278,21 @@ Travel screen sketch:
 
 Map screen: a simple ASCII strip of the route with the wagon's position and landmark markers.
 
-**Version 2 (stretch): `pygame`** front end with our own pixel art. Only possible because the
-game rules are kept separate from the screen code (see section 4).
+**Version 2 (built): `pygame`** front end, run with `--gui`. Everything is drawn in code (no
+image files) on a 960x540 canvas scaled to the window: the wagon rolling across land that
+changes by region and weather, landmark scenes, river crossings, a rapids screen, a hunting
+field, gravestones and a map with real geography. It works with taps, mouse or keyboard. The
+game flow is a generator that yields one scene at a time, mirroring the terminal screens, and
+the main loop is async so it could later be built for a web browser with pygbag. Only possible
+because the game rules are kept separate from the screen code (see section 4).
 
 ---
 
 ## 4. Technical architecture
 
 - Python 3.11 or newer.
-- Dependencies: `rich` for the terminal UI. `pytest` for tests. `pygame` only for the stretch
-  front end.
+- Dependencies: `rich` for the terminal UI. `pytest` for tests. `pygame-ce` only for the
+  graphical version.
 - **Rules are pure Python with no printing or input.** They take the game state and a
   `random.Random` object and return what happened. This makes them easy to test (fixed seed =
   repeatable game) and lets the terminal and pygame front ends share them.
@@ -351,8 +357,10 @@ Each milestone ends with something playable and tested.
 9. **Branches and final leg.** Cut-offs, Snake River choice, Barlow Road versus Columbia rafting.
 10. **Scoring and saving.** Score, high-score table, save and load, epilogue.
 11. **Polish.** Rich styling, ASCII art, map screen, help screen, balance pass.
-12. **Stretch.** pygame front end, sound, more events, difficulty settings, historical notes
-    mode ("did you know?" facts at landmarks).
+12. **Graphical version (done).** pygame front end over the same engine, with a bot test that
+    plays whole games through its screens.
+13. **Stretch.** Sound, more events, difficulty settings, a browser build with pygbag,
+    historical notes mode ("did you know?" facts at landmarks).
 
 ---
 
