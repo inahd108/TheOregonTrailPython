@@ -16,6 +16,17 @@ pip install rich
 python prairie_schooner_game.py
 ```
 
+**On an Android phone with Termux:**
+
+```bash
+pkg install python
+pip install rich
+curl -LO https://raw.githubusercontent.com/inahd108/TheOregonTrailPython/ccr-60fa8300-azbjhq/dist/prairie_schooner_game.py
+python prairie_schooner_game.py
+```
+
+The game switches to a narrow layout on small screens.
+
 **From a clone of this repository** (Python 3.11 or newer):
 
 ```bash

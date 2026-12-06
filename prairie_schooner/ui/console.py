@@ -52,6 +52,15 @@ class Terminal:
 
     # ----------------------------------------------------------- output
 
+    @property
+    def width(self) -> int:
+        return self.console.width
+
+    @property
+    def narrow(self) -> bool:
+        """True on small screens, such as a phone held upright."""
+        return self.console.width < 72
+
     def print(self, *args, **kwargs) -> None:
         self.console.print(*args, **kwargs)
 

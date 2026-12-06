@@ -24,6 +24,14 @@ def banner(word: str, indent: int = 0) -> str:
 
 TITLE = banner("PRAIRIE", 6) + "\n" + banner("SCHOONER")
 
+SMALL_TITLE = r"""
+     _____________________
+    /                     \
+   |   PRAIRIE SCHOONER    |
+   |=======================|
+    '--(+)-----------(+)--'
+"""
+
 WAGON_FRAMES = [
     [
         r"      .----------.            ",
@@ -114,11 +122,11 @@ def travel_scene(terrain: str, day: int, width: int = 60) -> list[str]:
     sky = scroll(SKYLINE.get(terrain, SKYLINE["plains"]), day)[:width]
     horizon = scroll(HORIZON.get(terrain, HORIZON["plains"]), day * 2)[:width]
     ground = scroll(GROUND.get(terrain, GROUND["plains"]), day * 3)[:width]
-    pad = (width - len(wagon[0])) // 2
+    pad = max(0, (width - len(wagon[0])) // 2)
     lines = [sky, horizon]
     lines += [" " * pad + row for row in wagon]
     lines.append(ground)
-    return [line.ljust(width) for line in lines]
+    return [line[:width].ljust(width) for line in lines]
 
 
 def gravestone(name: str, line2: str, line3: str) -> list[str]:

@@ -13,9 +13,9 @@ from prairie_schooner.ui.console import THEME, QuitGame, Terminal
 class BotTerminal(Terminal):
     """Answers menus like a reasonable player, based on the prompt and options shown."""
 
-    def __init__(self, seed, max_prompts=5000, quit_after_game=True, save_at=None):
+    def __init__(self, seed, max_prompts=5000, quit_after_game=True, save_at=None, width=100):
         self.out = io.StringIO()
-        console = Console(file=self.out, theme=THEME, width=100, force_terminal=False, color_system=None)
+        console = Console(file=self.out, theme=THEME, width=width, force_terminal=False, color_system=None)
         self.now = 0.0
         super().__init__(console=console, input_func=self._read, sleep=lambda s: None,
                          clock=self._clock, delay=0, interactive=False)
@@ -212,3 +212,10 @@ def test_high_score_is_recorded_on_arrival():
                 assert game.engine.state.leader.name in [row["name"] for row in save.high_scores()]
             return
     raise AssertionError("No bot game reached Oregon in 20 tries.")
+
+
+def test_games_play_on_a_phone_sized_screen():
+    for seed in range(3):
+        term, game = play(seed, width=44)
+        assert game.engine.state.over
+        assert "PRAIRIE SCHOONER" in term.out.getvalue()

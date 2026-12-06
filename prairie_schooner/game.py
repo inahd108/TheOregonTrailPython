@@ -80,7 +80,7 @@ class TerminalGame:
     def title_screen(self) -> bool:
         t = self.t
         t.clear()
-        t.print(Text(art.TITLE, style="title"))
+        t.print(Text(art.SMALL_TITLE if t.narrow else art.TITLE, style="title"))
         t.say("    A journey on the Oregon Trail, 1849", "accent")
         t.blank()
         options = ["Start a new journey"]
@@ -134,6 +134,16 @@ class TerminalGame:
     def choose_background(self) -> str:
         t = self.t
         backgrounds = list(content.backgrounds().values())
+        if t.narrow:
+            t.say("Who are you?", "heading")
+            for i, b in enumerate(backgrounds, 1):
+                t.print(f"  [key]{i}.[/] [text]{b.name}[/]  [accent]${b.cash:,}[/]  [muted]score x{b.multiplier:g}[/]")
+                t.say(f"     {b.perk}", "muted")
+            t.say("Less money makes the journey harder, but your final score is multiplied.", "muted")
+            while True:
+                answer = t.ask("Choose your background (1-4):")
+                if answer.isdigit() and 1 <= int(answer) <= len(backgrounds):
+                    return backgrounds[int(answer) - 1].id
         table = Table(title="Who are you?", title_style="heading", border_style="accent", header_style="accent")
         table.add_column("#", style="key")
         table.add_column("Background", style="text")
@@ -206,21 +216,36 @@ class TerminalGame:
 
     def status_table(self) -> Table:
         s = self.e.state
-        table = Table.grid(padding=(0, 3))
-        table.add_column(style="accent")
-        table.add_column(style="text")
-        table.add_column(style="accent")
-        table.add_column(style="text")
         food_days = travel.days_of_food(s)
         food = f"{s.inventory.food:,} lb" + (f" ({food_days:.0f} days)" if food_days != float("inf") else "")
         if self.e.state.at_landmark:
             where = ("Location", self.e.landmark.name)
         else:
-            where = ("Next landmark", f"{self.e.heading.name}, {self.e.miles_to_next():.0f} miles")
-        table.add_row("Date", date_text(s.date), "Weather", f"{s.weather.label} ({s.weather.temp}°F)")
-        table.add_row("Health", health.health_label(health.party_health(s)), "Food", food)
-        table.add_row(where[0], where[1], "Miles traveled", f"{s.total_miles:,.0f}")
-        table.add_row("Pace", s.pace.capitalize(), "Rations", s.rations.capitalize())
+            where = ("Next stop", f"{self.e.heading.name}, {self.e.miles_to_next():.0f} miles")
+        rows = [
+            ("Date", date_text(s.date)),
+            ("Weather", f"{s.weather.label} ({s.weather.temp}°F)"),
+            ("Health", health.health_label(health.party_health(s))),
+            ("Food", food),
+            where,
+            ("Miles traveled", f"{s.total_miles:,.0f}"),
+            ("Pace", s.pace.capitalize()),
+            ("Rations", s.rations.capitalize()),
+        ]
+        table = Table.grid(padding=(0, 2 if self.t.narrow else 3))
+        if self.t.narrow:
+            # One label and value per line, so nothing wraps on a phone.
+            table.add_column(style="accent")
+            table.add_column(style="text")
+            for row in rows:
+                table.add_row(*row)
+            return table
+        table.add_column(style="accent")
+        table.add_column(style="text")
+        table.add_column(style="accent")
+        table.add_column(style="text")
+        for left, right in zip(rows[::2], rows[1::2]):
+            table.add_row(*left, *right)
         return table
 
     def status_panel(self, title: str = "") -> Panel:
@@ -228,7 +253,8 @@ class TerminalGame:
 
     def travel_view(self, note: str = "") -> Panel:
         s = self.e.state
-        scene = Text("\n".join(art.travel_scene(self.e.terrain, s.days_on_trail)), style="accent")
+        width = max(20, min(60, self.t.width - 4))
+        scene = Text("\n".join(art.travel_scene(self.e.terrain, s.days_on_trail, width)), style="accent")
         parts = Table.grid()
         parts.add_row(scene)
         parts.add_row(self.status_table())
@@ -516,16 +542,26 @@ class TerminalGame:
             table = Table(title=title, title_style="heading", border_style="accent", header_style="accent")
             table.add_column("#", style="key")
             table.add_column("Item", style="text")
-            table.add_column("Sold by the", style="text")
+            if not t.narrow:
+                table.add_column("Sold by the", style="text")
             table.add_column("Price", style="text", justify="right")
             table.add_column("You have", style="text", justify="right")
             for i, item_id in enumerate(ids, 1):
                 item = content.items()[item_id]
-                table.add_row(str(i), item.name, item.unit, money(e.unit_price(item_id)),
-                              quantity(item_id, e.state.inventory.get(item_id)))
+                have = e.state.inventory.get(item_id)
+                if t.narrow:
+                    table.add_row(str(i), item.name, money(e.unit_price(item_id)),
+                                  f"{have:,} lb" if item_id == "food" else f"{have:,}")
+                else:
+                    table.add_row(str(i), item.name, item.unit, money(e.unit_price(item_id)),
+                                  quantity(item_id, have))
             t.print(table)
-            t.say(f"Money: {money(e.state.inventory.cash)}    "
+            gap = "\n" if t.narrow else "    "
+            t.say(f"Money: {money(e.state.inventory.cash)}{gap}"
                   f"Wagon load: {wagon_weight(e.state.inventory):,.0f} of {WAGON_CAPACITY:,} lb", "accent")
+            if t.narrow:
+                t.say("Prices are for a yoke of 2 oxen, 10 lb of food, a box of 20 cartridges, "
+                      "or one of anything else.", "muted")
             answer = t.ask("Which item would you like to buy? (number, or Enter to leave the store)")
             if answer == "":
                 if lm.id == content.route().start and e.state.inventory.oxen == 0:
@@ -604,9 +640,13 @@ class TerminalGame:
                 people.add_row(p.name, health.health_label(p.health), condition)
             else:
                 people.add_row(f"[muted]{p.name}[/]", "[muted]died[/]", f"[muted]{p.cause_of_death}[/]")
-        grid = Table.grid(padding=(0, 4))
-        grid.add_row(table, people)
-        t.print(grid)
+        if t.narrow:
+            t.print(table)
+            t.print(people)
+        else:
+            grid = Table.grid(padding=(0, 4))
+            grid.add_row(table, people)
+            t.print(grid)
         if health.is_cold(s):
             t.say("You don't have enough clothing for this cold.", "warn")
         t.pause()
